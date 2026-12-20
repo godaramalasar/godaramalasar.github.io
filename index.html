@@ -139,9 +139,14 @@ img{max-width:100%;display:block}
 #home h1{font-size:clamp(64px,15vw,140px);margin:2px 0 22px;color:#2e1104;text-shadow:0 2px 0 #f7c77c}
 #home .tl{font-size:clamp(19px,3vw,26px);font-weight:500;max-width:32ch;margin-bottom:22px}
 #home .acts{display:flex;flex-wrap:wrap;gap:8px}
-#home svg.scene{display:block;width:100%;height:auto;margin-top:-30px}
-@keyframes fly{from{transform:translateX(0)}to{transform:translateX(-60px)}}
-.birds{animation:fly 9s ease-in-out infinite alternate}
+.hs{position:relative;margin-top:26px;aspect-ratio:4/3;max-height:78vh;width:100%;background:#c4651f;overflow:hidden}
+@media(min-width:900px){.hs{aspect-ratio:16/7}}
+.hs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.hs img.on{opacity:1}
+.hd{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;z-index:2}
+.hd button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer}
+.hd button[aria-current]{background:#fff}
+@media(prefers-reduced-motion:reduce){.hs img{transition:none}}
 </style>
 <header id="home">
 <div class="txt">
@@ -152,41 +157,7 @@ img{max-width:100%;display:block}
 <a class="btn wa" id="shareTop" href="#" rel="noopener" aria-label="WhatsApp पर शेयर करें">शेयर <svg class="ic"><use href="#i-wa"/></svg></a>
 </div>
 </div>
-<svg class="scene" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="सूर्यास्त में धोरे, ऊंटों का काफ़िला, खेळडी और गांव के झूंपड़े">
-<defs>
-<linearGradient id="d1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f7cf86"/><stop offset="1" stop-color="#eaa956"/></linearGradient>
-<linearGradient id="d2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e59a48"/><stop offset="1" stop-color="#cf7a2e"/></linearGradient>
-<linearGradient id="d3" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c4651f"/><stop offset="1" stop-color="#9f4a14"/></linearGradient>
-<radialGradient id="sun"><stop offset="0" stop-color="#fff6d8"/><stop offset=".6" stop-color="#ffe3a0"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
-</defs>
-<circle cx="900" cy="150" r="130" fill="url(#sun)"/>
-<circle cx="900" cy="150" r="62" fill="#fff2cc"/>
-<g class="birds" fill="none" stroke="#5a2408" stroke-width="3" stroke-linecap="round"><path d="M700 90q8-8 16 0q8-8 16 0"/><path d="M750 70q6-6 12 0q6-6 12 0"/><path d="M640 120q6-6 12 0q6-6 12 0"/></g>
-<path d="M0 235 Q180 175 360 220 T760 205 T1200 215 V440 H0Z" fill="#f9dca0" opacity=".85"/>
-<path d="M0 272 Q220 202 470 258 Q700 302 900 242 Q1060 202 1200 248 V440 H0Z" fill="url(#d1)"/>
-<g fill="#7a3f14">
-<path d="M140 266 q15-28 30 0z"/><rect x="142" y="266" width="26" height="19"/>
-<path d="M180 260 q17-32 34 0z"/><rect x="182" y="260" width="30" height="22"/>
-<path d="M228 270 q12-23 24 0z"/><rect x="230" y="270" width="20" height="15"/>
-<rect x="270" y="252" width="34" height="32" fill="#8a4a1a"/><path d="M266 254h42l-21-16z"/>
-</g>
-<g fill="#4e2a0e" opacity=".7"><path d="M380 262 l3-26h4l1 18h22l2-18h4l2 26h-4l-2-17h-24l-3 17z"/><path d="M383 238 q5-18 19-16 q6-12 15-2 q7 2 9 10 q3-14 11-21 l5-3 q5-1 6 3l-1 4h-5 q-4 7-5 18 q-1 9-9 10h-36 q-5 0-9-3z"/><path d="M450 262 l3-24h4l1 17h20l2-17h4l2 24h-4l-2-16h-22l-3 16z"/><path d="M452 240 q5-16 17-15 q6-11 14-2 q6 2 8 9 q3-12 10-19 l4-3 q5-1 6 3l-1 4h-5 q-4 6-5 16 q-1 8-8 9h-33 q-5 0-7-2z"/></g>
-<path d="M0 322 Q260 252 560 307 Q820 352 1200 292 V440 H0Z" fill="url(#d2)"/>
-<g>
-<path d="M985 302 q-4-40 4-70" stroke="#5b3413" stroke-width="9" fill="none" stroke-linecap="round"/>
-<path d="M989 247 q-30-6-48-24 M989 252 q34-10 50-30 M988 240 q-4-22 6-36" stroke="#5b3413" stroke-width="5" fill="none" stroke-linecap="round"/>
-<ellipse cx="945" cy="216" rx="40" ry="20" fill="#5f7a2c"/><ellipse cx="1030" cy="212" rx="44" ry="22" fill="#6c8a33"/><ellipse cx="992" cy="196" rx="38" ry="22" fill="#78993a"/>
-<ellipse cx="990" cy="304" rx="46" ry="6" fill="#9c4a16" opacity=".5"/>
-</g>
-<g fill="#3a1d0a">
-<path d="M560 320 l6-58 h8 l2 40 h46 l4-40 h8 l4 58 h-8 l-4-38 h-50 l-6 38z"/>
-<path d="M566 264 q10-40 40-36 q14-26 32-4 q14 4 20 22 q6-30 24-46 l10-6 q10-2 14 6 l-2 8 h-10 q-10 16-12 40 q-2 20-20 22 h-78 q-10 0-18-6z"/>
-<path d="M610 224 q-2-26 6-34 q10-4 12 6 l-2 28z"/><circle cx="619" cy="182" r="9"/>
-<path d="M610 174 q9-12 20 0z" fill="#c2181f"/>
-</g>
-<ellipse cx="612" cy="324" rx="70" ry="7" fill="#9c4a16" opacity=".45"/>
-<path d="M0 376 Q300 324 640 368 Q920 404 1200 354 V440 H0Z" fill="url(#d3)"/>
-</svg>
+<div class="hs" id="hs" aria-roledescription="carousel" aria-label="गांव की झलक"><img src="hero1.webp" alt="बाजरे की रोटी" class=on decoding="async"><img data-src="hero2.png" alt="गांव की बैठक" decoding="async"><img data-src="hero3.webp" alt="गांव का खान-पान" decoding="async"><img data-src="hero4.png" alt="गांव के मैदान में क्रिकेट" decoding="async"><img data-src="hero5.webp" alt="ठाकुर जी का मंदिर और कबूतर घर" decoding="async"><div class="hd" id="hd"><button type="button" aria-label="फोटो 1" aria-current=true></button><button type="button" aria-label="फोटो 2"></button><button type="button" aria-label="फोटो 3"></button><button type="button" aria-label="फोटो 4"></button><button type="button" aria-label="फोटो 5"></button></div></div>
 </header>
 
 <style>
@@ -663,6 +634,15 @@ const src=$('src');
 Promise.allSettled(Object.keys(FB).map(n=>load(n).then(r=>{D[n]=r}))).then(rs=>{const k=rs.filter(r=>r.status==='fulfilled').length;
 if(k)drawAll();src.textContent=k===rs.length?'जानकारी अपडेट: Google Sheet से':k?`जानकारी अपडेट: Google Sheet से (${k}/${rs.length} हिस्से)`:'जानकारी: सहेजी हुई कॉपी से'});
 }
+
+(()=>{const h=document.getElementById('hs');if(!h)return;const im=[...h.querySelectorAll('img')],db=[...h.querySelectorAll('.hd button')];let i=0,t;
+const ld=k=>{const e=im[k];if(e&&e.dataset.src&&!e.src){e.src=e.dataset.src}};
+const go=k=>{k=(k+im.length)%im.length;ld(k);im[i].classList.remove('on');db[i].removeAttribute('aria-current');i=k;im[i].classList.add('on');db[i].setAttribute('aria-current','true');ld(i+1)};
+const run=()=>{clearInterval(t);t=setInterval(()=>{if(!document.hidden)go(i+1)},5000)};
+im[0].complete?ld(1):im[0].addEventListener('load',()=>ld(1),{once:true});setTimeout(()=>ld(1),3000);
+db.forEach((b,k)=>b.addEventListener('click',()=>{go(k);run()}));
+let x=null;h.addEventListener('touchstart',e=>{x=e.touches[0].clientX},{passive:true});h.addEventListener('touchend',e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40){go(i+(d<0?1:-1));run()}x=null});
+run()})();
 </script>
 </body>
 </html>
