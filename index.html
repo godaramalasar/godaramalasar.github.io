@@ -133,16 +133,17 @@ img{max-width:100%;display:block}
 <div id="ann" role="status"></div>
 
 <style>
-#home{position:relative;aspect-ratio:16/9;max-height:calc(100vh - 64px);background:#4a2410;overflow:hidden}
+#home{position:relative;width:100%;height:min(56.25vw,calc(100vh - 64px));background:#4a2410;overflow:hidden}
 #home .txt{position:relative;z-index:3;max-width:1200px;margin:auto;padding:clamp(14px,5vw,72px) max(5vw,16px) 0;color:#fff}
 #home .kick{font-weight:700;font-size:clamp(13px,2vw,16px);color:#ffe2b8;letter-spacing:.02em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 #home h1{font-size:clamp(42px,11vw,140px);margin:0 0 clamp(6px,2vw,18px);color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.55)}
 #home .acts{display:flex;flex-wrap:wrap;gap:8px}
 #home .btn.mp{color:#fff;border-color:#fff;background:#00000033}
 .hs{position:absolute;inset:0;z-index:1}
-.hs::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.25) 40%,rgba(0,0,0,0) 62%)}
+.hs::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.25) 40%,rgba(0,0,0,0) 62%)}
 .hs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
-.hs img.on{opacity:1}
+.hs img.on{opacity:1;z-index:1}
+.hs img.was{opacity:1;transition:none;z-index:0}
 .hs .cv{position:absolute;left:0;bottom:0;width:36%;height:40%;z-index:2;opacity:.45;background:linear-gradient(45deg,#0a5f6e,#127f7a 45%,#2a9d62);clip-path:polygon(0 0,100% 100%,0 100%)}
 .hd{position:absolute;right:12px;bottom:8px;display:flex;gap:6px;z-index:3}
 .hd button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer}
@@ -298,6 +299,7 @@ img{max-width:100%;display:block}
 .lekh summary::after{content:"पढ़ें ▾";margin-left:auto;font:700 15px Mukta,sans-serif;color:var(--ind);flex:none}
 .lekh[open] summary::after{content:"बंद करें ▴"}
 .lekh .bd{max-width:70ch;padding-bottom:14px}
+@media(min-width:900px){.lekh .bd{max-width:none;columns:2;column-gap:56px}.lekh .bd h4{break-after:avoid}.lekh .bd p{break-inside:avoid}.lekh .bd{padding-top:10px}.lekh .bd>:first-child{margin-top:0}}
 .lekh h4{font-size:19px;margin:18px 0 4px;display:flex;align-items:center;gap:8px}
 .lekh h4::before{content:"";width:10px;height:10px;border-radius:1px;background:var(--gold);transform:rotate(45deg);flex:none}
 .lekh p{font-size:16.5px}
@@ -638,7 +640,7 @@ if(k)drawAll();src.textContent=k===rs.length?'जानकारी अपडे
 
 (()=>{const h=document.getElementById('hs');if(!h)return;const im=[...h.querySelectorAll('img')],db=[...h.querySelectorAll('.hd button')];let i=0,t;
 const ld=k=>{const e=im[k];if(e&&e.dataset.src&&!e.src){e.src=e.dataset.src}};
-const go=k=>{k=(k+im.length)%im.length;ld(k);im[i].classList.remove('on');db[i].removeAttribute('aria-current');i=k;im[i].classList.add('on');db[i].setAttribute('aria-current','true');ld(i+1)};
+const go=k=>{k=(k+im.length)%im.length;if(k===i)return;ld(k);const pv=im[i];pv.classList.add('was');setTimeout(()=>pv.classList.remove('was'),1300);im[i].classList.remove('on');db[i].removeAttribute('aria-current');i=k;im[i].classList.add('on');db[i].setAttribute('aria-current','true');ld(i+1)};
 const run=()=>{clearInterval(t);t=setInterval(()=>{if(!document.hidden)go(i+1)},5000)};
 im[0].complete?ld(1):im[0].addEventListener('load',()=>ld(1),{once:true});setTimeout(()=>ld(1),3000);
 db.forEach((b,k)=>b.addEventListener('click',()=>{go(k);run()}));
