@@ -133,17 +133,20 @@ img{max-width:100%;display:block}
 <div id="ann" role="status"></div>
 
 <style>
-#home{position:relative;background:linear-gradient(#d9561d 0%,#ee8a33 38%,#f6c26c 70%,var(--bg) 100%);overflow:hidden}
-#home .txt{position:relative;z-index:2;max-width:1200px;margin:auto;padding:clamp(36px,7vw,90px) max(5vw,16px) 0;color:#2e1104}
-#home .kick{font-weight:700;font-size:16px;color:#4a1906;letter-spacing:.02em}
-#home h1{font-size:clamp(64px,15vw,140px);margin:2px 0 22px;color:#2e1104;text-shadow:0 2px 0 #f7c77c}
-#home .tl{font-size:clamp(19px,3vw,26px);font-weight:500;max-width:32ch;margin-bottom:22px}
+#home{position:relative;height:min(78vh,620px);min-height:440px;background:#4a2410;overflow:hidden}
+@media(min-width:900px){#home{height:min(84vh,720px)}}
+#home .txt{position:relative;z-index:3;max-width:1200px;margin:auto;padding:clamp(28px,6vw,72px) max(5vw,16px) 0;color:#fff}
+#home .kick{font-weight:700;font-size:16px;color:#ffe2b8;letter-spacing:.02em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+#home h1{font-size:clamp(64px,15vw,140px);margin:2px 0 18px;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.55)}
 #home .acts{display:flex;flex-wrap:wrap;gap:8px}
-.hs{position:relative;margin-top:26px;aspect-ratio:4/3;max-height:78vh;width:100%;background:#c4651f;overflow:hidden}
-@media(min-width:900px){.hs{aspect-ratio:16/7}}
+#home .btn.mp{color:#fff;border-color:#fff;background:#00000033}
+.hs{position:absolute;inset:0;z-index:1}
+.hs::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.25) 40%,rgba(0,0,0,0) 62%)}
 .hs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
 .hs img.on{opacity:1}
-.hd{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;z-index:2}
+.hs .cv{position:absolute;left:0;bottom:0;width:52%;height:30%;z-index:2;background:linear-gradient(45deg,#0a5f6e,#127f7a 45%,#2a9d62);clip-path:polygon(0 0,100% 100%,0 100%)}
+@media(min-width:900px){.hs .cv{width:36%;height:40%}}
+.hd{position:absolute;right:14px;bottom:12px;display:flex;gap:6px;z-index:3}
 .hd button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer}
 .hd button[aria-current]{background:#fff}
 @media(prefers-reduced-motion:reduce){.hs img{transition:none}}
@@ -157,7 +160,7 @@ img{max-width:100%;display:block}
 <a class="btn wa" id="shareTop" href="#" rel="noopener" aria-label="WhatsApp पर शेयर करें">शेयर <svg class="ic"><use href="#i-wa"/></svg></a>
 </div>
 </div>
-<div class="hs" id="hs" aria-roledescription="carousel" aria-label="गांव की झलक"><img src="hero1.webp" alt="बाजरे की रोटी" class=on decoding="async"><img data-src="hero2.png" alt="गांव की बैठक" decoding="async"><img data-src="hero3.webp" alt="गांव का खान-पान" decoding="async"><img data-src="hero4.png" alt="गांव के मैदान में क्रिकेट" decoding="async"><img data-src="hero5.webp" alt="ठाकुर जी का मंदिर और कबूतर घर" decoding="async"><div class="hd" id="hd"><button type="button" aria-label="फोटो 1" aria-current=true></button><button type="button" aria-label="फोटो 2"></button><button type="button" aria-label="फोटो 3"></button><button type="button" aria-label="फोटो 4"></button><button type="button" aria-label="फोटो 5"></button></div></div>
+<div class="hs" id="hs" aria-roledescription="carousel" aria-label="गांव की झलक"><img src="hero1.webp" alt="ठाकुर जी का मंदिर और कबूतर घर" class=on decoding="async"><img data-src="hero2.png" alt="गांव की बैठक" decoding="async"><img data-src="hero3.webp" alt="गांव का खान-पान" decoding="async"><img data-src="hero4.png" alt="गांव के मैदान में क्रिकेट" decoding="async"><img data-src="hero5.webp" alt="बाजरे की रोटी" decoding="async"><i class="cv" aria-hidden="true"></i><div class="hd" id="hd"><button type="button" aria-label="फोटो 1" aria-current=true></button><button type="button" aria-label="फोटो 2"></button><button type="button" aria-label="फोटो 3"></button><button type="button" aria-label="फोटो 4"></button><button type="button" aria-label="फोटो 5"></button></div></div>
 </header>
 
 <style>
