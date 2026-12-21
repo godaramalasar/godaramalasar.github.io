@@ -159,7 +159,7 @@ img{max-width:100%;display:block}
 <a class="btn wa" id="shareTop" href="#" rel="noopener" aria-label="WhatsApp पर शेयर करें">शेयर <svg class="ic"><use href="#i-wa"/></svg></a>
 </div>
 </div>
-<div class="hs" id="hs" aria-roledescription="carousel" aria-label="गांव की झलक"><img src="hero1.webp" alt="ठाकुर जी का मंदिर और कबूतर घर" class=on decoding="async"><img data-src="hero2.png" alt="गांव की बैठक" decoding="async"><img data-src="hero3.webp" alt="गांव का खान-पान" decoding="async"><img data-src="hero4.png" alt="गांव के मैदान में क्रिकेट" decoding="async"><img data-src="hero5.webp" alt="बाजरे की रोटी" decoding="async"><i class="cv" aria-hidden="true"></i><div class="hd" id="hd"><button type="button" aria-label="फोटो 1" aria-current=true></button><button type="button" aria-label="फोटो 2"></button><button type="button" aria-label="फोटो 3"></button><button type="button" aria-label="फोटो 4"></button><button type="button" aria-label="फोटो 5"></button></div></div>
+<div class="hs" id="hs" aria-roledescription="carousel" aria-label="गांव की झलक"><img src="hero1.jpg" alt="गोधखेड़ा क्रिकेट मैदान" style="object-position:left center" class=on decoding="async"><img data-src="hero2.jpg" alt="चूल्हे पर बाजरे की रोटी" decoding="async"><img data-src="hero3.jpg" alt="गाय और बछड़ा" decoding="async"><img data-src="hero4.jpg" alt="समारोह की थालियां" decoding="async"><img data-src="hero5.jpg" alt="गांव का समारोह" decoding="async"><img data-src="hero6.jpg" alt="ठाकुर जी का मंदिर और कबूतर घर" decoding="async"><img data-src="hero7.jpg" alt="खेतों के बीच धोरों का कच्चा रास्ता" decoding="async"><img data-src="hero8.jpg" alt="खेत में फसल के ढेर" decoding="async"><i class="cv" aria-hidden="true"></i><div class="hd" id="hd"><button type="button" aria-label="फोटो 1" aria-current=true></button><button type="button" aria-label="फोटो 2"></button><button type="button" aria-label="फोटो 3"></button><button type="button" aria-label="फोटो 4"></button><button type="button" aria-label="फोटो 5"></button><button type="button" aria-label="फोटो 6"></button><button type="button" aria-label="फोटो 7"></button><button type="button" aria-label="फोटो 8"></button></div></div>
 </header>
 
 <style>
@@ -641,9 +641,12 @@ if(k)drawAll();src.textContent=k===rs.length?'जानकारी अपडे
 (()=>{const h=document.getElementById('hs');if(!h)return;const im=[...h.querySelectorAll('img')],db=[...h.querySelectorAll('.hd button')];let i=0,t;
 const ld=k=>{const e=im[k];if(e&&e.dataset.src&&!e.src){e.src=e.dataset.src}};
 const go=k=>{k=(k+im.length)%im.length;if(k===i)return;ld(k);const pv=im[i];pv.classList.add('was');setTimeout(()=>pv.classList.remove('was'),1300);im[i].classList.remove('on');db[i].removeAttribute('aria-current');i=k;im[i].classList.add('on');db[i].setAttribute('aria-current','true');ld(i+1)};
-const run=()=>{clearInterval(t);t=setInterval(()=>{if(!document.hidden)go(i+1)},5000)};
+const run=()=>{clearInterval(t);t=setInterval(()=>{if(!document.hidden)go(i+1)},4000)};
 im[0].complete?ld(1):im[0].addEventListener('load',()=>ld(1),{once:true});setTimeout(()=>ld(1),3000);
 db.forEach((b,k)=>b.addEventListener('click',()=>{go(k);run()}));
+const hd=document.getElementById('hd'),cv=h.querySelector('.cv');
+const probe=n=>{if(n>40)return;const p=new Image();p.onload=()=>{const e=document.createElement('img');e.src=p.src;e.alt='मालासर की झलक';e.decoding='async';h.insertBefore(e,cv);im.push(e);const k=im.length-1,b=document.createElement('button');b.type='button';b.setAttribute('aria-label','फोटो '+(k+1));b.addEventListener('click',()=>{go(k);run()});hd.appendChild(b);db.push(b);probe(n+1)};p.src='hero'+n+'.jpg'};
+setTimeout(()=>probe(im.length+1),6000);
 let x=null;h.addEventListener('touchstart',e=>{x=e.touches[0].clientX},{passive:true});h.addEventListener('touchend',e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40){go(i+(d<0?1:-1));run()}x=null});
 run()})();
 </script>
